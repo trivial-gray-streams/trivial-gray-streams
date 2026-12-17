@@ -24,6 +24,10 @@
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (require "gray-streams"))
 
+#+miser
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (require "miser-gray"))
+
 #+allegro
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (unless (fboundp 'excl:stream-write-string)
@@ -64,7 +68,8 @@
                #+(or abcl genera) :gray-streams
                #+mezzano :mezzano.gray
                #+dotcl :dotcl-gray
-               #-(or sbcl allegro cmu clisp openmcl lispworks ecl clasp mkcl abcl mocl genera mezzano dotcl clamiga) ...
+               #+miser :miser-gray
+               #-(or sbcl allegro cmu clisp openmcl lispworks ecl clasp mkcl abcl mocl genera mezzano dotcl clamiga miser) ...
                ,@gray-class-symbols
                ,@gray-function-symbols)
               (:export
