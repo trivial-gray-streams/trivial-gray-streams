@@ -18,12 +18,6 @@
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (require "dotcl-gray"))
 
-;; clamiga (CL-Amiga) ships its Gray stream protocol in the GRAY package
-;; (lib/gray-streams.lisp); load it so the :import-from clause below resolves.
-#+clamiga
-(eval-when (:compile-toplevel :load-toplevel :execute)
-  (require "gray-streams"))
-
 #+allegro
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (unless (fboundp 'excl:stream-write-string)
@@ -32,6 +26,16 @@
 #+(or ecl clasp)
 (eval-when (:compile-toplevel :load-toplevel :execute)
   (gray::redefine-cl-functions))
+
+;; clamiga (CL-Amiga) ships its Gray stream protocol in the GRAY package
+;; (lib/gray-streams.lisp); load it so the :import-from clause below resolves.
+#+clamiga
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (require "gray-streams"))
+
+#+miser
+(eval-when (:compile-toplevel :load-toplevel :execute)
+  (require "miser-gray"))
 
 (macrolet
     ((frob ()
@@ -65,7 +69,8 @@
                #+(or abcl genera) :gray-streams
                #+mezzano :mezzano.gray
                #+dotcl :dotcl-gray
-               #-(or sbcl egcl allegro cmu clisp openmcl lispworks ecl clasp mkcl abcl mocl genera mezzano dotcl clamiga) ...
+               #+miser :miser-gray
+               #-(or sbcl allegro cmu clisp openmcl lispworks ecl clasp mkcl abcl mocl genera mezzano dotcl clamiga egcl miser) ...
                ,@gray-class-symbols
                ,@gray-function-symbols)
               (:export
