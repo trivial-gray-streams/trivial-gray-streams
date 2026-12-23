@@ -246,6 +246,20 @@
   (defmethod sb-gray:stream-line-length ((stream fundamental-stream))
     80))
 
+#+egcl
+(progn
+  (defmethod egcl-gray-streams:stream-read-sequence
+      ((s fundamental-input-stream) seq start end)
+    (or-fallback (stream-read-sequence s seq (or start 0) (or end (length seq)))))
+  (defmethod egcl-gray-streams:stream-write-sequence
+      ((s fundamental-output-stream) seq start end)
+    (or-fallback (stream-write-sequence s seq (or start 0) (or end (length seq)))))
+  (defmethod egcl-gray-streams:stream-file-position
+      ((stream fundamental-stream) &optional position)
+    (if position
+        (setf (stream-file-position stream) position)
+        (stream-file-position stream))))
+
 #+dotcl
 (progn
   (defmethod dotcl-gray:stream-read-sequence
